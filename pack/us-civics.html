@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mở gói ôn thi trong IPassed</title>
+<meta property="og:title" content="IPassed: ôn thi bằng tiếng Việt">
+<meta property="og:description" content="Bấm để mở đúng gói ôn thi trong ứng dụng.">
+<link rel="stylesheet" href="/style.css">
+<main>
+  <h1>Mở gói ôn thi trong IPassed</h1>
+  <p id="hint">Đã cài ứng dụng thì bấm nút đầu tiên. Chưa cài thì tải về, rồi bấm lại đường link này.</p>
+  <a class="button main" id="open" hidden>Mở trong ứng dụng</a>
+  <a class="button" id="play" hidden>Tải trên Google Play</a>
+  <a class="button" id="appstore" hidden>Tải trên App Store</a>
+  <p class="soft" id="soon" hidden>Ứng dụng chưa có trên store. Xin quay lại sau.</p>
+  <footer><a href="/IPassed-privacy/">IPassed</a> · <a href="/IPassed-privacy/privacy">Quyền riêng tư</a></footer>
+</main>
+<script>
+  // The system opens the link in the app and skips this page, but not from the browser inside Facebook or Zalo: so no
+  // redirect to the store, the visitor may well have the app. Play hands the pack's link to the app on its first start
+  // (playInstallReferrer), the App Store has no such thing.
+  const play = '', appStore = ''
+  const id = (location.pathname.match(/^\/pack\/([a-z0-9-]+)\/?$/) || [])[1]
+  const variant = (location.search.match(/[?&]variant=([a-z0-9-]+)(?:&|$)/) || [])[1]
+  const show = (name, href) => { const a = document.getElementById(name); a.href = href; a.hidden = false }
+  const link = id && 'ipassed://pack/' + id + (variant ? '?variant=' + variant : '')
+  const playLink = play && (link ? play + '&referrer=' + encodeURIComponent(link) : play)
+  if (link) show('open', link)
+  if (play) show('play', playLink)
+  if (appStore) show('appstore', appStore)
+  document.getElementById('soon').hidden = Boolean(play || appStore)
+</script>
+</html>
